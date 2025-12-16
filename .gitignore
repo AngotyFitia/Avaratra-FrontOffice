@@ -1,0 +1,84 @@
+# ===================================
+# Build / Compilation
+# ===================================
+bin/
+obj/
+[Bb]uild/
+[Dd]ebug/
+[Rr]elease/
+x64/
+x86/
+AnyCPU/
+
+# ===================================
+# Visual Studio
+# ===================================
+.vs/
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+
+# ===================================
+# ASP.NET MVC / .NET
+# ===================================
+*.dll
+*.exe
+*.pdb
+*.cache
+*.log
+
+# ===================================
+# NuGet
+# ===================================
+packages/
+*.nupkg
+*.snupkg
+.nuget/
+.nuget/packages/
+
+# ===================================
+# Configuration locale / secrets
+# ===================================
+appsettings.Development.json
+appsettings.Local.json
+secrets.json
+
+# (MVC classique .NET Framework)
+Web.config.user
+Web.Debug.config
+Web.Release.config
+
+# ===================================
+# Publish / IIS
+# ===================================
+publish/
+*.publishsettings
+App_Data/
+wwwroot/dist/
+wwwroot/lib/
+
+# ===================================
+# Front (si bundling / npm)
+# ===================================
+node_modules/
+npm-debug.log*
+yarn-error.log*
+
+# ===================================
+# Logs
+# ===================================
+logs/
+*.log
+
+# ===================================
+# IDE / Editors
+# ===================================
+.idea/
+.vscode/
+
+# ===================================
+# OS
+# ===================================
+.DS_Store
+Thumbs.db
