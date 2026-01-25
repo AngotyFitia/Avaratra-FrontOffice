@@ -15,11 +15,25 @@ public class HomeController : Controller
 
     public IActionResult Index()
     {
+        ViewData["Layout"] = "_LayoutAccueil";
         return View();
     }
 
     public IActionResult Privacy()
     {
+        return View();
+    }
+
+    public IActionResult Register()
+    {
+        ViewData["Layout"] = "_LayoutAccueil";
+        List<Commune> communes = new Commune().getAll(null);
+        return View(communes);
+    }
+
+    public IActionResult Login()
+    {
+        ViewData["Layout"] = "_LayoutAccueil";
         return View();
     }
 

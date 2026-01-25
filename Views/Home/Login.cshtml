@@ -1,0 +1,59 @@
+@{
+    ViewData["Title"] = "Connexion - Avaratra";
+     Layout = ViewData["Layout"]?.ToString();
+}
+<body class="page-enter">
+<div class="d-flex justify-content-start p-3">
+    <a href="/Home/Index" class="btn btn-outline-secondary btn-sm d-flex align-items-center">
+        <i class="mdi mdi-arrow-left me-2"></i> Accueil
+    </a>
+</div>
+
+<div class="d-flex justify-content-center align-items-center vh-100 bg-light">
+    <div class="card shadow-lg p-4" style="width: 350px; border-radius:12px">
+        <div class="text-center mb-4">
+            <img src="~/images/logo.jpg" alt="Ranoclimat" style="width:150px;" />
+            <p class="text-muted">Accédez à votre espace client</p>
+        </div>
+
+        <form method="post" asp-controller="Authentification" asp-action="Login">
+            <div class="form-group mb-3">
+                <label for="email" class="form-label">Adresse email</label>
+                <input type="email" class="form-control" id="email" name="email" value="angoty.rabari@gmail.com"/>
+            </div>
+
+            <div class="form-group mb-3">
+                <label for="password" class="form-label">Mot de passe</label>
+                <input type="password" class="form-control" id="motDePasse" name="motDePasse" value="Angoty78)"/>
+            </div>
+            @if (ViewBag.ErrorMessage != null) { 
+                <div class="alert alert-danger"> @ViewBag.ErrorMessage </div> 
+            }
+            @if (TempData["WarningMessage"] != null) { 
+                <div class="alert alert-warning">@Html.Raw(TempData["WarningMessage"])</div> 
+            }
+            <button type="submit" class="btn w-100" style="background-color: #0d3b66; color: #fff">Se connecter</button>
+        </form>
+
+        <div class="text-center mt-3">
+            <p class="small">Pas encore de compte ? <a href="/Home/Register" id="registerLink" class="text-success">Créer un compte</a></p>
+        </div>
+    </div>
+</div>
+<style>
+    html { scroll-behavior: smooth; }
+::-webkit-scrollbar { width: 0px; background: transparent; 
+ } 
+  html { scrollbar-width: none; }
+</style>
+</body>
+
+<script> 
+    document.getElementById("registerLink").addEventListener("click", function(e) { 
+        e.preventDefault(); 
+        // empêche la navigation immédiate 
+        document.body.classList.add("page-exit"); // ajoute la classe d’animation 
+        setTimeout(() => { window.location.href = "/Home/Register"; // redirection après animation 
+        }, 600); // durée de l’animation 
+        }); 
+</script>

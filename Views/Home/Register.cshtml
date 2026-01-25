@@ -1,0 +1,117 @@
+@model List<Avaratra.FrontOffice.Models.Commune>
+@{
+    ViewData["Title"] = "Inscription - Avaratra";
+    Layout = ViewData["Layout"]?.ToString();
+}
+<body class="page-enter">
+<div class="d-flex justify-content-start p-3">
+    <a href="/Home/Index" class="btn btn-outline-secondary btn-sm d-flex align-items-center">
+        <i class="mdi mdi-arrow-left me-2"></i> Accueil
+    </a>
+</div>
+
+<div class="container-fluid min-vh-100 bg-light">
+    <div class="row h-100">        
+        <div class="col-12 d-flex justify-content-center align-items-center">
+            <div class="card-lg p-4 w-100 w-md-75" style="max-width: 700px;">
+                <div class="text-center mb-4">
+                    <h2 class="fw-bold mb-3">Bienvenue sur Avaratra</h2>
+                    <p class="mx-auto">
+                        Rejoignez notre plateforme citoyenne dédiée à l’eau et au climat. 
+                        Ensemble, nous pouvons signaler les problèmes, partager des informations utiles 
+                        et contribuer à la préservation de notre environnement.
+                    </p>
+                </div>
+                <form method="post" asp-controller="Inscription" asp-action="Inscription">
+                    <div class="row mb-3">
+                        <div class="col-12 col-md-6">
+                            <label for="name" class="form-label">Nom</label>
+                            <input type="text" class="form-control" id="name" name="nom" value="RABARIJAONA"/>
+                        </div>
+                        <div class="col-12 col-md-6 mt-3 mt-md-0">
+                            <label for="firstname" class="form-label">Prénoms</label>
+                            <input type="text" class="form-control" id="firstname" name="prenoms" value="Angoty Fitia"/>
+                        </div>
+                    </div>
+
+                    <div class="row mb-3">
+                        <div class="col-12 col-md-6">
+                            <label for="email" class="form-label">Adresse email</label>
+                            <input type="email" class="form-control" id="email" name="email"value="angoty.rabari@gmail.com" />
+                        </div>
+                        <div class="col-12 col-md-6 mt-3 mt-md-0">
+                            <label for="birthdate" class="form-label">Date de naissance</label>
+                            <input type="date" class="form-control" id="birthdate" name="dateNaissance" value="2005-11-01"/>
+                        </div>
+                    </div>
+
+                    <div class="row mb-3">
+                        <div class="col-12 col-md-6">
+                            <label for="password" class="form-label">Mot de passe</label>
+                            <input type="password" class="form-control" id="password" name="motDePasse" value="Angoty78)"/>
+                        </div>
+                        <div class="col-12 col-md-6 mt-3 mt-md-0">
+                            <label for="confirmPassword" class="form-label">Confirmez votre mot de passe</label>
+                            <input type="password" class="form-control" id="confirmPassword" name="confirmation" value="Angoty78)"/>
+                        </div>
+                    </div>
+                    <div class="form-group mb-3">
+                        <label for="commune" class="form-label">Votre commune actuelle</label>
+                        <input type="text" class="form-control" id="communeText" list="communes" /> 
+                        <input type="hidden" id="communeId" name="idCommune" /> 
+                        <datalist id="communes"> 
+                            @foreach (var commune in Model) { 
+                                <option value="@commune.intitule" data-id="@commune.idCommune"></option> 
+                            } 
+                        </datalist>
+                    </div>
+                    @if (ViewBag.ErrorMessage != null) { 
+                        <div class="alert alert-danger"> @ViewBag.ErrorMessage </div> 
+                    }
+                    @if (TempData["SuccesMessage"] != null) { 
+                        <div class="alert alert-success">@Html.Raw(TempData["SuccesMessage"])</div> 
+                    }
+                    @if (TempData["ErrorMessage"] != null) { 
+                        <div class="alert alert-danger">@TempData["ErrorMessage"]</div> 
+                    }
+                    <button type="submit" class="btn btn-success w-100">S'inscrire</button>
+                </form>
+
+                <div class="text-center mt-3">
+                    <p class="small">Déjà inscrit ? <a href="/Home/Login" class="text-primary" id="loginLink">Se connecter</a></p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<style>
+    html { scroll-behavior: smooth; }
+::-webkit-scrollbar { width: 0px; background: transparent; 
+ } 
+  html { scrollbar-width: none; }
+</style>
+</body>
+
+<script> 
+    document.getElementById("loginLink").addEventListener("click", function(e) { 
+        e.preventDefault(); 
+        // empêche la navigation immédiate 
+        document.body.classList.add("page-exit"); 
+        // ajoute la classe d’animation 
+        setTimeout(() => { window.location.href = "/Home/Login"; 
+        // redirection après animation 
+        }, 600); 
+        // durée de l’animation 
+        }); 
+</script>
+
+<script> 
+      document.getElementById("communeText").addEventListener("input", function(e) { 
+        var val = e.target.value; var opts = document.getElementById("communes").options; 
+        for (var i=0; i<opts.length; i++) { 
+          if (opts[i].value === val) { 
+            document.getElementById("communeId").value = opts[i].dataset.id; break; 
+            } 
+          } 
+        }); 
+    </script>
